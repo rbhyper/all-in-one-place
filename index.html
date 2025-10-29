@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All In One Place Tools - CC Tools Collection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Nirmala UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            flex: 1;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            background: linear-gradient(135deg, #00b4db, #0083b0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.9;
+            color: #e0e0e0;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .tool-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(45deg, #00b4db, #0083b0);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            border-color: #00b4db;
+        }
+
+        .tool-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .tool-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.4em;
+            font-weight: 600;
+        }
+
+        .tool-card p {
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+        }
+
+        .tool-btn {
+            background: linear-gradient(135deg, #00b4db, #0083b0);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            width: 100%;
+            max-width: 180px;
+        }
+
+        .tool-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 180, 219, 0.4);
+            background: linear-gradient(135deg, #0083b0, #00b4db);
+        }
+
+        .footer {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer p {
+            margin: 8px 0;
+            font-size: 1em;
+            opacity: 0.9;
+        }
+
+        .footer-copyright {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #00b4db, #0083b0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-links {
+            margin-top: 15px;
+        }
+
+        .footer-links a {
+            color: #00b4db;
+            text-decoration: none;
+            margin: 0 15px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            color: #0083b0;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2.2em;
+            }
+            
+            .tool-card {
+                padding: 20px;
+            }
+            
+            .footer-links a {
+                display: block;
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>All in One Tools</h1>
+            <p>Professional CC Tools Collection - Use with One Click</p>
+        </div>
+
+        <div class="tools-grid" id="toolsContainer">
+            <!-- Tool cards will be added here -->
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-content">
+            <p class="footer-copyright">© 2024 All in One Tools. All Rights Reserved.</p>
+            <p>Your Ultimate Tools Collection Platform</p>
+            <p>Designed with ❤️ for Professionals</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Us</a>
+                <a href="#">Support</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tools array with all tools visible and active
+        const myTools = [
+            {
+                name: "💳 CC Generator",
+                icon: "💳",
+                description: "High Quality Credit Card Generator Tool",
+                buttonText: "Generate Now",
+                directLink: "#" // Add your actual link here
+            },
+            {
+                name: "🔎 CC Checker", 
+                icon: "🔎",
+                description: "Credit Card Validity Checker Tool",
+                buttonText: "Check Now",
+                directLink: "#" // Add your actual link here
+            },
+            {
+                name: "💳 CC Generator 2",
+                icon: "💳",
+                description: "Advanced CC Generator System",
+                buttonText: "Generate Now",
+                directLink: "#" // Add your actual link here
+            },
+            {
+                name: "🧰 CC Gen + Check",
+                icon: "🧰",
+                description: "Combo Tool - Generate and Check Together",
+                buttonText: "Use Tool",
+                directLink: "#" // Add your actual link here
+            },
+            {
+                name: "🔎 CC-Checker Pro",
+                icon: "🔎",
+                description: "Professional CC Checker with Advanced Features",
+                buttonText: "Pro Check",
+                directLink: "#" // Add your actual link here
+            },
+            {
+                name: "⛩ FK Address Gen",
+                icon: "⛩",
+                description: "Fake Address Generator Tool",
+                buttonText: "Generate Address",
+                directLink: "#" // Add your actual link here
+            },
+            {
+                name: "💎 All API",
+                icon: "💎",
+                description: "All APIs Together - Complete Solution",
+                buttonText: "Access API",
+                directLink: "#" // Add your actual link here
+            },
+            {
+                name: "🛠️ Tool 1",
+                icon: "🛠️",
+                description: "Professional tool for advanced users",
+                buttonText: "Use Tool",
+                directLink: "#" // Add your actual link here
+            },
+            {
+                name: "🔧 Tool 2",
+                icon: "🔧",
+                description: "Advanced tool for professional work",
+                buttonText: "Use Tool",
+                directLink: "#" // Add your actual link here
+            },
+            {
+                name: "⚡ Tool 3",
+                icon: "⚡",
+                description: "Fast and efficient tool for quick tasks",
+                buttonText: "Use Tool",
+                directLink: "#" // Add your actual link here
+            }
+        ];
+
+        // Tool card creation function
+        function createToolCard(tool) {
+            const toolCard = document.createElement('div');
+            toolCard.className = 'tool-card';
+            
+            toolCard.innerHTML = `
+                <div class="tool-icon">${tool.icon}</div>
+                <h3>${tool.name}</h3>
+                <p>${tool.description}</p>
+                <a href="${tool.directLink}" class="tool-btn" target="_blank">
+                    ${tool.buttonText}
+                </a>
+            `;
+            
+            return toolCard;
+        }
+
+        // Load all tools
+        function loadTools() {
+            const toolsContainer = document.getElementById('toolsContainer');
+            toolsContainer.innerHTML = '';
+            
+            myTools.forEach(tool => {
+                const toolCard = createToolCard(tool);
+                toolsContainer.appendChild(toolCard);
+            });
+        }
+
+        // Load tools when page loads
+        document.addEventListener('DOMContentLoaded', loadTools);
+    </script>
+</body>
+</html>
